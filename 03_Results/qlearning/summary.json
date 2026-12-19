@@ -1,0 +1,497 @@
+{
+  "method": "Q-learning",
+  "prediction": {
+    "mae_vs_measured": 0.49310052090865975,
+    "spearman_vs_measured": 0.7674909543110063,
+    "n_pairs": 510,
+    "what": "Predicted stringing of the next print = -3 Q(1, s, a) from the corrected Q-table, scored against the measured rubric label of recipe nb[s, a] over every (recipe, move) pair whose move changes the recipe; mean over 10 seeds. Entries training never updated still hold 0 and count as predicting no stringing; *_tried = updated pairs only",
+    "mae_vs_measured_tried": 0.3519129949811106,
+    "spearman_vs_measured_tried": 0.8874952874098014,
+    "n_pairs_tried": 457.7,
+    "never_updated_pairs": 0.10254901960784313,
+    "mae_vs_simulator": 0.28981085580589044,
+    "simulator_itself": {
+      "mae_vs_measured": 0.2682021618805841,
+      "spearman_vs_measured": 0.9224447698350021
+    }
+  },
+  "plan": {
+    "measured_final": 1.3342592592592593,
+    "success": 0.7759259259259259,
+    "path_cost": 1.3537962962962957,
+    "return_gap": 0.008047065129776019
+  },
+  "campaign": {
+    "success": 0.6370370370370371,
+    "measured_final": 1.3962962962962961,
+    "prints": 2.1472222222222226,
+    "material": 2.1472222222222226,
+    "false_accept": 0.10462962962962963,
+    "campaigns": 108
+  },
+  "training": {
+    "seconds": 4.366745471954346,
+    "episodes": 20000,
+    "seeds": 10,
+    "parameters": 7560,
+    "seconds_per_seed": 0.4366745471954346,
+    "seconds_all_configs": 10.138323545455933,
+    "alpha": 0.5,
+    "eps_episodes": 14000,
+    "eps_min": 0.05,
+    "device": "cpu (numpy)"
+  },
+  "plan_sd": {
+    "measured_final": 0.006832081364561307,
+    "success": 0.005856069741052545,
+    "path_cost": 0.002561914317215648,
+    "return_gap": 0.0034109212325750685
+  },
+  "campaign_sd": {
+    "success": 0.013664162729122619,
+    "measured_final": 0.020841904958190292,
+    "prints": 0.057815817909009456,
+    "material": 0.057815817909009456,
+    "false_accept": 0.0076228944661904125
+  },
+  "prediction_sd": {
+    "mae_vs_measured": 0.004806045399996348,
+    "spearman_vs_measured": 0.006150765561242418
+  },
+  "coverage": {
+    "v1": {
+      "never_updated": 0.15969576719576722,
+      "never_updated_sd": 0.003836764297535892,
+      "never_updated_last_move": 0.21851851851851856
+    },
+    "corrected": {
+      "never_updated": 0.030198412698412704,
+      "never_updated_sd": 0.0015489311932990032,
+      "never_updated_last_move": 0.0962962962962963
+    },
+    "double": {
+      "never_updated": 0.04509259259259259,
+      "never_updated_sd": 0.0019860367058731525,
+      "never_updated_last_move": 0.10925925925925925
+    }
+  },
+  "configs": {
+    "v1": {
+      "label": "Q-learning, v1 settings",
+      "algorithm": "Watkins Q-learning",
+      "episodes": 1500,
+      "alpha": 0.15,
+      "eps_episodes": 1200,
+      "eps_min": 0.05,
+      "seeds": 10,
+      "seconds_total": 0.3122415542602539,
+      "seconds_per_seed": 0.031224155426025392,
+      "parameters": 7560,
+      "plan": {
+        "measured_final": 1.3370370370370372,
+        "success": 0.6361111111111111,
+        "path_cost": 1.5294444444444444,
+        "sensor_final": 1.3561087077381622,
+        "return_gap": 1.0223773928745776,
+        "optimal_move_share": 0.3060185185185185,
+        "q_mae_vs_optimal": 1.7633138591339488
+      },
+      "plan_sd": {
+        "measured_final": 0.16026812239569485,
+        "success": 0.05364513622078258,
+        "path_cost": 0.08540609216665979,
+        "sensor_final": 0.09082204899956504,
+        "return_gap": 0.10092072696277349,
+        "optimal_move_share": 0.01151735071422549,
+        "q_mae_vs_optimal": 0.0017516217381149265
+      },
+      "campaign": {
+        "success": 0.5046296296296295,
+        "measured_final": 1.6462962962962961,
+        "prints": 2.2898148148148145,
+        "material": 2.2898148148148145,
+        "false_accept": 0.061111111111111116,
+        "campaigns": 108
+      },
+      "campaign_sd": {
+        "success": 0.03359805718684761,
+        "measured_final": 0.034313437307869836,
+        "prints": 0.12970676717268323,
+        "material": 0.12970676717268323,
+        "false_accept": 0.02009730937790087,
+        "campaigns": 0.0
+      },
+      "prediction": {
+        "mae_vs_measured": 1.5499318298443778,
+        "spearman_vs_measured": 0.4234869172465137,
+        "mae_vs_simulator": 1.509133960375706,
+        "never_updated_pairs": 0.2280392156862745,
+        "n_pairs": 510,
+        "mae_vs_measured_tried": 1.4537119525670423,
+        "spearman_vs_measured_tried": 0.6446785254605958,
+        "n_pairs_tried": 393.7
+      },
+      "prediction_sd": {
+        "mae_vs_measured": 0.0073775238076614,
+        "spearman_vs_measured": 0.022932597708632475,
+        "mae_vs_simulator": 0.006228553558300944,
+        "never_updated_pairs": 0.006203988222266301,
+        "n_pairs": 0.0,
+        "mae_vs_measured_tried": 0.015389168729521115,
+        "spearman_vs_measured_tried": 0.017710405932474565,
+        "n_pairs_tried": 3.1640339933558095
+      },
+      "coverage": {
+        "never_updated": 0.15969576719576722,
+        "never_updated_last_move": 0.21851851851851856,
+        "median_updates": 2.0,
+        "entries": 7560
+      },
+      "coverage_sd": {
+        "never_updated": 0.003836764297535892,
+        "never_updated_last_move": 0.005283651562238181,
+        "median_updates": 0.0,
+        "entries": 0.0
+      }
+    },
+    "corrected": {
+      "label": "Q-learning (corrected)",
+      "algorithm": "Watkins Q-learning",
+      "episodes": 20000,
+      "alpha": 0.5,
+      "eps_episodes": 14000,
+      "eps_min": 0.05,
+      "seeds": 10,
+      "seconds_total": 4.366745471954346,
+      "seconds_per_seed": 0.4366745471954346,
+      "parameters": 7560,
+      "plan": {
+        "measured_final": 1.3342592592592593,
+        "success": 0.7759259259259259,
+        "path_cost": 1.3537962962962957,
+        "sensor_final": 1.005251024932638,
+        "return_gap": 0.008047065129776019,
+        "optimal_move_share": 0.7889814814814816,
+        "q_mae_vs_optimal": 0.20341267813981861
+      },
+      "plan_sd": {
+        "measured_final": 0.006832081364561307,
+        "success": 0.005856069741052545,
+        "path_cost": 0.002561914317215648,
+        "sensor_final": 0.00670218797836506,
+        "return_gap": 0.0034109212325750685,
+        "optimal_move_share": 0.008690888911301707,
+        "q_mae_vs_optimal": 0.001931965026993027
+      },
+      "campaign": {
+        "success": 0.6370370370370371,
+        "measured_final": 1.3962962962962961,
+        "prints": 2.1472222222222226,
+        "material": 2.1472222222222226,
+        "false_accept": 0.10462962962962963,
+        "campaigns": 108
+      },
+      "campaign_sd": {
+        "success": 0.013664162729122619,
+        "measured_final": 0.020841904958190292,
+        "prints": 0.057815817909009456,
+        "material": 0.057815817909009456,
+        "false_accept": 0.0076228944661904125,
+        "campaigns": 0.0
+      },
+      "prediction": {
+        "mae_vs_measured": 0.49310052090865975,
+        "spearman_vs_measured": 0.7674909543110063,
+        "mae_vs_simulator": 0.28981085580589044,
+        "never_updated_pairs": 0.10254901960784313,
+        "n_pairs": 510,
+        "mae_vs_measured_tried": 0.3519129949811106,
+        "spearman_vs_measured_tried": 0.8874952874098014,
+        "n_pairs_tried": 457.7
+      },
+      "prediction_sd": {
+        "mae_vs_measured": 0.004806045399996348,
+        "spearman_vs_measured": 0.006150765561242418,
+        "mae_vs_simulator": 0.005431211008493233,
+        "never_updated_pairs": 0.005701654506552792,
+        "n_pairs": 0.0,
+        "mae_vs_measured_tried": 0.006056561901347481,
+        "spearman_vs_measured_tried": 0.0045792766921120345,
+        "n_pairs_tried": 2.9078437983419185
+      },
+      "coverage": {
+        "never_updated": 0.030198412698412704,
+        "never_updated_last_move": 0.0962962962962963,
+        "median_updates": 12.0,
+        "entries": 7560
+      },
+      "coverage_sd": {
+        "never_updated": 0.0015489311932990032,
+        "never_updated_last_move": 0.003678422154252947,
+        "median_updates": 0.0,
+        "entries": 0.0
+      }
+    },
+    "double": {
+      "label": "Double Q-learning",
+      "algorithm": "Double Q-learning",
+      "episodes": 20000,
+      "alpha": 0.5,
+      "eps_episodes": 14000,
+      "eps_min": 0.05,
+      "seeds": 10,
+      "seconds_total": 5.033684253692627,
+      "seconds_per_seed": 0.5033684253692627,
+      "parameters": 15120,
+      "plan": {
+        "measured_final": 1.3370370370370368,
+        "success": 0.7759259259259259,
+        "path_cost": 1.3531481481481484,
+        "sensor_final": 1.0170270990036303,
+        "return_gap": 0.11921456879898296,
+        "optimal_move_share": 0.5476851851851852,
+        "q_mae_vs_optimal": 0.3064535616789469
+      },
+      "plan_sd": {
+        "measured_final": 0.0078080929880701075,
+        "success": 0.0039040464940350533,
+        "path_cost": 0.024703700618826204,
+        "sensor_final": 0.008307486862720558,
+        "return_gap": 0.01421398111281778,
+        "optimal_move_share": 0.010248122046841966,
+        "q_mae_vs_optimal": 0.005886694456111256
+      },
+      "campaign": {
+        "success": 0.6296296296296295,
+        "measured_final": 1.4296296296296296,
+        "prints": 2.1240740740740742,
+        "material": 2.1240740740740742,
+        "false_accept": 0.08148148148148147,
+        "campaigns": 108
+      },
+      "campaign_sd": {
+        "success": 0.034090620423417456,
+        "measured_final": 0.05149791015954124,
+        "prints": 0.08488496030093833,
+        "material": 0.08488496030093833,
+        "false_accept": 0.02718853771054968,
+        "campaigns": 0.0
+      },
+      "prediction": {
+        "mae_vs_measured": 0.6300488030331911,
+        "spearman_vs_measured": 0.7122883355126393,
+        "mae_vs_simulator": 0.45714430336122935,
+        "never_updated_pairs": 0.1158823529411765,
+        "n_pairs": 510,
+        "mae_vs_measured_tried": 0.4979603874609394,
+        "spearman_vs_measured_tried": 0.8234276895869339,
+        "n_pairs_tried": 450.9
+      },
+      "prediction_sd": {
+        "mae_vs_measured": 0.00672562359731876,
+        "spearman_vs_measured": 0.0032224772049343903,
+        "mae_vs_simulator": 0.005396052776201119,
+        "never_updated_pairs": 0.00351364184463152,
+        "n_pairs": 0.0,
+        "mae_vs_measured_tried": 0.007846922796255495,
+        "spearman_vs_measured_tried": 0.005761120473034502,
+        "n_pairs_tried": 1.7919573407620817
+      },
+      "coverage": {
+        "never_updated": 0.04509259259259259,
+        "never_updated_last_move": 0.10925925925925925,
+        "median_updates": 13.0,
+        "entries": 7560
+      },
+      "coverage_sd": {
+        "never_updated": 0.0019860367058731525,
+        "never_updated_last_move": 0.0036995021099476243,
+        "median_updates": 0.0,
+        "entries": 0.0
+      }
+    }
+  },
+  "sample_efficiency": {
+    "corrected": {
+      "episodes": [
+        100,
+        250,
+        500,
+        1000,
+        2500,
+        5000,
+        10000,
+        20000
+      ],
+      "return_gap": [
+        1.5917361507861547,
+        1.421876337609768,
+        1.3315008523219185,
+        1.1215392804405215,
+        0.7528411039561147,
+        0.4667190521087994,
+        0.16505913790242732,
+        0.008047065129776019
+      ],
+      "return_gap_sd": [
+        0.06654485850352242,
+        0.06163442613396161,
+        0.11663900562061517,
+        0.111707333315927,
+        0.05967841909840625,
+        0.0742090390634182,
+        0.02421656167310168,
+        0.0034109212325750685
+      ],
+      "success": [
+        0.48240740740740734,
+        0.5342592592592592,
+        0.5453703703703704,
+        0.6,
+        0.6925925925925925,
+        0.7462962962962962,
+        0.774074074074074,
+        0.7759259259259259
+      ],
+      "measured_final": [
+        1.613888888888889,
+        1.4824074074074074,
+        1.4212962962962963,
+        1.4194444444444445,
+        1.3972222222222221,
+        1.3537037037037039,
+        1.335185185185185,
+        1.3342592592592593
+      ]
+    },
+    "double": {
+      "episodes": [
+        100,
+        250,
+        500,
+        1000,
+        2500,
+        5000,
+        10000,
+        20000
+      ],
+      "return_gap": [
+        1.5917361507861547,
+        1.4256403401408737,
+        1.3379082754656306,
+        1.179445712063348,
+        0.8479659769252208,
+        0.6000385738729692,
+        0.362039488044635,
+        0.11921456879898296
+      ],
+      "return_gap_sd": [
+        0.06654485850352242,
+        0.06587564641769512,
+        0.107774805974497,
+        0.14715236540414783,
+        0.06660046530286379,
+        0.06449712488676272,
+        0.05031464037031067,
+        0.01421398111281779
+      ],
+      "success": [
+        0.48240740740740734,
+        0.5324074074074074,
+        0.549074074074074,
+        0.5925925925925927,
+        0.6759259259259259,
+        0.75,
+        0.7712962962962963,
+        0.7759259259259259
+      ],
+      "measured_final": [
+        1.613888888888889,
+        1.4842592592592592,
+        1.4157407407407407,
+        1.3962962962962964,
+        1.3990740740740741,
+        1.3611111111111112,
+        1.3546296296296296,
+        1.337037037037037
+      ]
+    },
+    "v1": {
+      "episodes": [
+        100,
+        250,
+        500,
+        1000,
+        1500
+      ],
+      "return_gap": [
+        1.62387069178421,
+        1.4255741383144385,
+        1.343319668857457,
+        1.0060580475409304,
+        1.0223773928745776
+      ],
+      "return_gap_sd": [
+        0.07500122710851904,
+        0.09067416837254728,
+        0.22900761538362105,
+        0.08366812345395065,
+        0.10092072696277347
+      ],
+      "success": [
+        0.43981481481481477,
+        0.537962962962963,
+        0.500925925925926,
+        0.5805555555555555,
+        0.6361111111111112
+      ],
+      "measured_final": [
+        1.661111111111111,
+        1.45,
+        1.662037037037037,
+        1.5138888888888888,
+        1.337037037037037
+      ]
+    }
+  },
+  "optimal_dp": {
+    "plan": {
+      "measured_final": 1.3333333333333333,
+      "success": 0.7777777777777778,
+      "path_cost": 1.3546296296296292,
+      "sensor_final": 1.0027103299403652,
+      "return_gap": -3.39234813079909e-17
+    },
+    "campaign": {
+      "success": 0.6666666666666666,
+      "measured_final": 1.3333333333333333,
+      "prints": 2.25,
+      "material": 2.25,
+      "false_accept": 0.1111111111111111,
+      "campaigns": 108
+    }
+  },
+  "reference": {
+    "start_measured_mean": 1.9814814814814814,
+    "start_low_share": 0.32407407407407407,
+    "optimal_expected_return": -2.4714283380839848
+  },
+  "simulator": "gp",
+  "horizon": 10,
+  "gamma": 0.9,
+  "actions": [
+    "stay",
+    "+ speed",
+    "\u2212 speed",
+    "+ distance",
+    "\u2212 distance",
+    "+ temperature",
+    "\u2212 temperature"
+  ],
+  "policy_file": "policy.npy (corrected, seed 0; P[r, s] = move index with r moves left)",
+  "suggestion_rule": "suggested_move = first move of the 10-move plan, P[10, s], corrected seed 0; a move that leaves the recipe unchanged (no printed recipe in that direction) is reported as stay. predicted_stringing_next = -3 Q(1, s, move); if that entry was never updated, the most-updated last-move entry landing on the same recipe",
+  "suggestion_prediction_fallbacks": 9,
+  "sd": "sample SD over seeds (ddof = 1)",
+  "cnn_dir": "03_Results\\cnn",
+  "quick": false
+}

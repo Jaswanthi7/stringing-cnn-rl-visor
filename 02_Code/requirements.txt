@@ -1,0 +1,23 @@
+# ==================================================================================================
+# Project : Seeing and Steering Stringing (FFF stringing: CNN, Double DQN, Q-learning and VISOR)
+# File    : requirements.txt
+# Author  : Jaswanthi Vijayakumar
+# Course  : ENGR_O 501 Deep and Reinforcement Learning, University of British Columbia Okanagan
+# Purpose : Python packages needed by the scripts in 02_Code.
+# Usage   : pip install -r requirements.txt
+# ==================================================================================================
+# On Windows/Linux with an NVIDIA GPU install the CUDA build of PyTorch FIRST, e.g.
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu130
+# (plain 'pip install torch' on Windows gives a CPU-only build: training then takes hours instead of minutes).
+torch>=2.5,<3
+torchvision>=0.20
+numpy>=1.26
+pandas>=2.2
+scipy>=1.11
+Pillow>=10
+matplotlib>=3.8
+scikit-learn>=1.5
+openpyxl>=3.1
+joblib>=1.3
+python-pptx>=1.0
+pypdfium2>=4

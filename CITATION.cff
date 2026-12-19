@@ -1,0 +1,33 @@
+cff-version: 1.2.0
+message: "If you use this code, the dataset or the results, please cite it as below."
+title: "Seeing and Steering Stringing: Recipe-Held-Out Deep Learning, Reinforcement Learning and Sequential Early Stopping for Retraction Tuning in Fused Filament Fabrication"
+authors:
+  - family-names: Vijayakumar
+    given-names: Jaswanthi
+    affiliation: "University of British Columbia Okanagan"
+date-released: 2026-12-18
+license: MIT
+repository-code: "https://github.com/Jaswanthi7/stringing-cnn-rl-visor"
+url: "https://github.com/Jaswanthi7/stringing-cnn-rl-visor"
+keywords:
+  - fused filament fabrication
+  - stringing
+  - convolutional neural network
+  - reinforcement learning
+  - sequential probability ratio test
+references:
+  - type: article
+    title: "A Preliminary Step Towards Intelligent, Layer-by-Layer Self-Correction of Stringing Defect in Fused Filament Fabrication Using Limited Data"
+    authors:
+      - family-names: Krishnamurthy
+        given-names: Rohith Jayaraman
+      - family-names: Crawford
+        given-names: B.
+      - family-names: Milani
+        given-names: Abbas S.
+    journal: "International Journal of Precision Engineering and Manufacturing"
+    volume: 27
+    start: 47
+    end: 62
+    year: 2026
+    doi: 10.1007/s12541-025-01339-x

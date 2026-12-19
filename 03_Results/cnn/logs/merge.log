@@ -1,0 +1,59 @@
+﻿python.exe : <venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: 
+ConvergenceWarning: The optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the 
+specified upper bound 100.0. Increasing the bound and calling fit again may find a better value.
+At line:1 char:451
++ ... ; $env:PYTHONUTF8='1'; & $py -u 1_cnn_predict.py --merge 2>&1 | Tee-O ...
++                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (<home>\...a better value.:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: ConvergenceWarning: The 
+optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 100.0. 
+Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:445: ConvergenceWarning: The 
+optimal value found for dimension 3 of parameter k1__k2__length_scale is close to the specified lower bound 0.01. 
+Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: ConvergenceWarning: The 
+optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 100.0. 
+Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: ConvergenceWarning: The 
+optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 100.0. 
+Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:445: ConvergenceWarning: The 
+optimal value found for dimension 3 of parameter k1__k2__length_scale is close to the specified lower bound 0.01. 
+Decreasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: ConvergenceWarning: The 
+optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 100.0. 
+Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+<venv>\Lib\site-packages\sklearn\gaussian_process\kernels.py:455: ConvergenceWarning: The 
+optimal value found for dimension 0 of parameter k1__k2__length_scale is close to the specified upper bound 100.0. 
+Increasing the bound and calling fit again may find a better value.
+  warnings.warn(
+18:25:30 Method 1 campaign: {'success': 0.657, 'measured_final': 1.352, 'prints': 2.259, 'material': 2.259, 'false_accept': 0.12, 'campaigns': 108}
+18:25:30 CNN cross-validation:
+                   accuracy_mean        macro_f1_mean       
+level                      frame    run         frame    run
+model                                                       
+logreg                     0.854  0.859         0.830  0.834
+resnet18_imagenet          0.860  0.867         0.844  0.851
+stringnet                  0.889  0.883         0.870  0.859
+stringnet_compact          0.902  0.912         0.878  0.886
+stringnet_ensemble         0.907  0.912         0.884  0.885
+tinycnn                    0.858  0.871         0.836  0.851
+18:25:30 Settings models:
+        model                              label  mae_vs_cnn  mae_vs_measured  spearman_vs_measured  class_acc_vs_measured  mae_condition_out_vs_measured
+0    constant                    Constant (mean)       0.891            0.911                -0.022                  0.231                          1.031
+1  ridge_quad                   Ridge, quadratic       0.449            0.445                 0.819                  0.796                          0.602
+2         knn               k-nearest neighbours       0.244            0.328                 0.864                  0.852                          0.855
+3          gp                   Gaussian process       0.167            0.251                 0.914                  0.954                          0.620
+4          rf                      Random forest       0.262            0.306                 0.897                  0.889                          0.715
+5         gbr  Gradient boosting (XGBoost-style)       0.238            0.316                 0.904                  0.870                          0.597
+6     physics  Physics-monotone boosting (novel)       0.187            0.243                 0.932                  0.926                          0.469
+18:25:30 World model: gp | suggestions written to 03_Results\cnn

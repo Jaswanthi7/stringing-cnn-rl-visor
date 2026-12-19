@@ -1,0 +1,6 @@
+nozzle_mm,recipes,cnn_low_recipes,speed_min,speed_max,distance_min,distance_max,temperature_min,temperature_max,measured_low_share_inside
+0.3,12,1,49.8,49.8,5.64,5.64,207.6,207.6,1.0
+0.4,60,30,30.9,49.8,3.53,6.75,201.4,218.1,1.0
+0.6,12,0,,,,,,,
+0.8,12,1,40.9,40.9,6.04,6.04,201.2,201.2,0.0
+1.0,12,0,,,,,,,

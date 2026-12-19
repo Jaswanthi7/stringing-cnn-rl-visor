@@ -1,0 +1,53 @@
+18:30:21 Double DQN | world: 03_Results\cnn | out: 03_Results\dqn | device cpu, 4 threads
+18:30:21 108 recipes, 7 moves, horizon 10, gamma 0.9; input 9 features; 5 seeds x 3000 episodes = 150,000 moves; replay 40,000 (holds 30,000 of the 30,000 transitions of a seed)
+18:30:27   seed 0 | episode   500/3000 | eps 0.77 | return (last 500) -3.979 | loss 0.0094
+18:30:32   seed 0 | episode  1000/3000 | eps 0.55 | return (last 500) -3.456 | loss 0.0013
+18:30:37   seed 0 | episode  1500/3000 | eps 0.32 | return (last 500) -3.092 | loss 0.0007
+18:30:42   seed 0 | episode  2000/3000 | eps 0.10 | return (last 500) -2.724 | loss 0.0005
+18:30:47   seed 0 | episode  2500/3000 | eps 0.05 | return (last 500) -2.698 | loss 0.0004
+18:30:53   seed 0 | episode  3000/3000 | eps 0.05 | return (last 500) -2.633 | loss 0.0004
+18:30:53 seed 0 done in 31 s (29,501 updates): plan return gap 0.004, measured final 1.333, success 0.778
+18:30:57   seed 1 | episode   500/3000 | eps 0.77 | return (last 500) -3.864 | loss 0.0098
+18:31:02   seed 1 | episode  1000/3000 | eps 0.55 | return (last 500) -3.487 | loss 0.0019
+18:31:08   seed 1 | episode  1500/3000 | eps 0.32 | return (last 500) -3.024 | loss 0.0012
+18:31:13   seed 1 | episode  2000/3000 | eps 0.10 | return (last 500) -2.726 | loss 0.0008
+18:31:18   seed 1 | episode  2500/3000 | eps 0.05 | return (last 500) -2.504 | loss 0.0006
+18:31:24   seed 1 | episode  3000/3000 | eps 0.05 | return (last 500) -2.531 | loss 0.0005
+18:31:24 seed 1 done in 31 s (29,501 updates): plan return gap 0.012, measured final 1.333, success 0.778
+18:31:28   seed 2 | episode   500/3000 | eps 0.77 | return (last 500) -3.995 | loss 0.0077
+18:31:33   seed 2 | episode  1000/3000 | eps 0.55 | return (last 500) -3.487 | loss 0.0014
+18:31:38   seed 2 | episode  1500/3000 | eps 0.32 | return (last 500) -3.118 | loss 0.0009
+18:31:44   seed 2 | episode  2000/3000 | eps 0.10 | return (last 500) -2.728 | loss 0.0006
+18:31:49   seed 2 | episode  2500/3000 | eps 0.05 | return (last 500) -2.685 | loss 0.0004
+18:31:54   seed 2 | episode  3000/3000 | eps 0.05 | return (last 500) -2.462 | loss 0.0004
+18:31:54 seed 2 done in 31 s (29,501 updates): plan return gap 0.007, measured final 1.333, success 0.778
+18:31:59   seed 3 | episode   500/3000 | eps 0.77 | return (last 500) -3.968 | loss 0.0075
+18:32:04   seed 3 | episode  1000/3000 | eps 0.55 | return (last 500) -3.492 | loss 0.0014
+18:32:09   seed 3 | episode  1500/3000 | eps 0.32 | return (last 500) -3.142 | loss 0.0008
+18:32:15   seed 3 | episode  2000/3000 | eps 0.10 | return (last 500) -2.613 | loss 0.0006
+18:32:20   seed 3 | episode  2500/3000 | eps 0.05 | return (last 500) -2.556 | loss 0.0005
+18:32:25   seed 3 | episode  3000/3000 | eps 0.05 | return (last 500) -2.556 | loss 0.0004
+18:32:25 seed 3 done in 31 s (29,501 updates): plan return gap 0.011, measured final 1.333, success 0.778
+18:32:30   seed 4 | episode   500/3000 | eps 0.77 | return (last 500) -4.051 | loss 0.0088
+18:32:35   seed 4 | episode  1000/3000 | eps 0.55 | return (last 500) -3.450 | loss 0.0016
+18:32:40   seed 4 | episode  1500/3000 | eps 0.32 | return (last 500) -3.033 | loss 0.0008
+18:32:45   seed 4 | episode  2000/3000 | eps 0.10 | return (last 500) -2.695 | loss 0.0006
+18:32:51   seed 4 | episode  2500/3000 | eps 0.05 | return (last 500) -2.552 | loss 0.0004
+18:32:56   seed 4 | episode  3000/3000 | eps 0.05 | return (last 500) -2.581 | loss 0.0003
+18:32:56 seed 4 done in 31 s (29,501 updates): plan return gap 0.010, measured final 1.333, success 0.778
+18:32:56 Selection on training return (last 300 episodes): [-2.711, -2.437, -2.495, -2.583, -2.577] -> seed 1
+18:32:57 Plan (seed 1): measured_final 1.333, success 0.778, path_cost 1.339, sensor_final 1.003, return_gap 0.012
+18:32:57 Plan over seeds (mean ± SD): measured_final 1.333 ± 0.000, success 0.778 ± 0.000, path_cost 1.345 ± 0.006, sensor_final 1.004 ± 0.002, return_gap 0.009 ± 0.003
+18:32:57 Campaign (seed 1): success 0.667, measured_final 1.315, prints 2.176, material 2.176, false_accept 0.111
+18:32:57 Optimal plan on the same simulator (DP): measured_final 1.333, success 0.778, path_cost 1.355, sensor_final 1.003
+18:32:57 Forecast of next-print stringing (510 moves): MAE vs measured 0.327, Spearman 0.922; MAE vs simulator 0.145
+18:32:57 Sample efficiency (mean over seeds):
+          return_gap  measured_final  success
+episodes                                     
+100            0.288           1.061    0.722
+250            0.216           1.152    0.748
+500            0.119           1.085    0.778
+1000           0.037           1.374    0.776
+2000           0.015           1.333    0.778
+3000           0.009           1.333    0.778
+18:32:57 Done in 156 s -> 03_Results\dqn

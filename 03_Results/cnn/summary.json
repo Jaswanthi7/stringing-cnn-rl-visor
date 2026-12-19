@@ -1,0 +1,42 @@
+{
+  "primary_cnn": "stringnet",
+  "parameters": {
+    "stringnet": 11307971,
+    "stringnet_compact": 953307,
+    "tinycnn": 38915,
+    "resnet18_imagenet": 11178051
+  },
+  "coverage_r": 0.9485347479387972,
+  "world_model": "gp",
+  "world_model_label": "Gaussian process",
+  "cnn_verdict_vs_measured": {
+    "mae": 0.2768024921561669,
+    "spearman": 0.8980042802825114,
+    "class_acc": 0.8981481481481481
+  },
+  "direction_spearman_0p4mm": {
+    "speed": -0.7671617328863795,
+    "distance": -0.8049071925289536,
+    "temperature": 0.7958208303942151
+  },
+  "campaign": {
+    "success": 0.6574074074074074,
+    "measured_final": 1.3518518518518519,
+    "prints": 2.259259259259259,
+    "material": 2.259259259259259,
+    "false_accept": 0.12037037037037036,
+    "campaigns": 108
+  },
+  "primary_metrics": {
+    "frame": {
+      "accuracy_mean": 0.8891041666666666,
+      "macro_f1_mean": 0.8695963323782152,
+      "qwk_mean": 0.9263972991280559
+    },
+    "run": {
+      "accuracy_mean": 0.8833333333333334,
+      "macro_f1_mean": 0.8588633746913461,
+      "qwk_mean": 0.9235219893164437
+    }
+  }
+}

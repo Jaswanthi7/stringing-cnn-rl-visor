@@ -1,0 +1,42 @@
+18:25:49 Method 3 - tabular Q-learning | CNN folder 03_Results\cnn | output 03_Results\qlearning | 10 seeds
+18:25:50 Simulator: world_severity (gp), range 0.43-3.00; 108 recipes, 7 moves, 510 (recipe, move) pairs change the recipe
+18:25:50 Optimal plan (DP on the simulator): plan success 0.778, campaign success 0.667
+18:25:50        v1 seed 0:  0.0 s | plan success 0.704, return gap 1.1638 | campaign success 0.519 | table never updated 0.161
+18:25:50        v1 seed 1:  0.0 s | plan success 0.704, return gap 0.9902 | campaign success 0.537 | table never updated 0.158
+18:25:50        v1 seed 2:  0.0 s | plan success 0.611, return gap 1.0734 | campaign success 0.481 | table never updated 0.162
+18:25:50        v1 seed 3:  0.0 s | plan success 0.611, return gap 1.1351 | campaign success 0.519 | table never updated 0.157
+18:25:50        v1 seed 4:  0.0 s | plan success 0.630, return gap 1.1382 | campaign success 0.519 | table never updated 0.156
+18:25:50        v1 seed 5:  0.0 s | plan success 0.630, return gap 0.9664 | campaign success 0.509 | table never updated 0.155
+18:25:50        v1 seed 6:  0.0 s | plan success 0.639, return gap 1.0080 | campaign success 0.500 | table never updated 0.168
+18:25:50        v1 seed 7:  0.0 s | plan success 0.583, return gap 0.8622 | campaign success 0.444 | table never updated 0.162
+18:25:50        v1 seed 8:  0.0 s | plan success 0.704, return gap 0.9567 | campaign success 0.556 | table never updated 0.157
+18:25:50        v1 seed 9:  0.0 s | plan success 0.546, return gap 0.9299 | campaign success 0.463 | table never updated 0.162
+18:25:51 corrected seed 0:  0.4 s | plan success 0.778, return gap 0.0074 | campaign success 0.630 | table never updated 0.033
+18:25:51 corrected seed 1:  0.4 s | plan success 0.778, return gap 0.0107 | campaign success 0.620 | table never updated 0.030
+18:25:51 corrected seed 2:  0.4 s | plan success 0.778, return gap 0.0033 | campaign success 0.648 | table never updated 0.028
+18:25:52 corrected seed 3:  0.4 s | plan success 0.778, return gap 0.0026 | campaign success 0.639 | table never updated 0.031
+18:25:52 corrected seed 4:  0.4 s | plan success 0.778, return gap 0.0131 | campaign success 0.639 | table never updated 0.029
+18:25:53 corrected seed 5:  0.4 s | plan success 0.778, return gap 0.0058 | campaign success 0.648 | table never updated 0.032
+18:25:53 corrected seed 6:  0.5 s | plan success 0.778, return gap 0.0116 | campaign success 0.611 | table never updated 0.028
+18:25:54 corrected seed 7:  0.5 s | plan success 0.759, return gap 0.0079 | campaign success 0.639 | table never updated 0.031
+18:25:54 corrected seed 8:  0.5 s | plan success 0.778, return gap 0.0097 | campaign success 0.639 | table never updated 0.030
+18:25:55 corrected seed 9:  0.4 s | plan success 0.778, return gap 0.0084 | campaign success 0.657 | table never updated 0.030
+18:25:55    double seed 0:  0.5 s | plan success 0.778, return gap 0.1460 | campaign success 0.667 | table never updated 0.045
+18:25:56    double seed 1:  0.5 s | plan success 0.769, return gap 0.1232 | campaign success 0.667 | table never updated 0.042
+18:25:56    double seed 2:  0.5 s | plan success 0.778, return gap 0.1241 | campaign success 0.611 | table never updated 0.045
+18:25:57    double seed 3:  0.5 s | plan success 0.778, return gap 0.1075 | campaign success 0.611 | table never updated 0.046
+18:25:57    double seed 4:  0.5 s | plan success 0.778, return gap 0.1150 | campaign success 0.685 | table never updated 0.045
+18:25:58    double seed 5:  0.5 s | plan success 0.778, return gap 0.1057 | campaign success 0.611 | table never updated 0.048
+18:25:58    double seed 6:  0.5 s | plan success 0.778, return gap 0.1052 | campaign success 0.593 | table never updated 0.043
+18:25:59    double seed 7:  0.5 s | plan success 0.778, return gap 0.1074 | campaign success 0.583 | table never updated 0.046
+18:25:59    double seed 8:  0.5 s | plan success 0.778, return gap 0.1191 | campaign success 0.639 | table never updated 0.046
+18:26:00    double seed 9:  0.5 s | plan success 0.769, return gap 0.1389 | campaign success 0.630 | table never updated 0.043
+18:26:03 Results, mean over 10 seeds (plan = open-loop 10 moves; camp = closed-loop campaign; pred = -3 Q(1,s,a) vs measured):
+                         plan_success  plan_final  return_gap  optimal_moves  camp_success  camp_final  camp_prints  pred_mae  pred_rho  never_updated
+Q-learning, v1 settings         0.636       1.337       1.022          0.306         0.505       1.646        2.290     1.550     0.423          0.160
+Q-learning (corrected)          0.776       1.334       0.008          0.789         0.637       1.396        2.147     0.493     0.767          0.030
+Double Q-learning               0.776       1.337       0.119          0.548         0.630       1.430        2.124     0.630     0.712          0.045
+Optimal plan (DP)               0.778       1.333      -0.000          1.000         0.667       1.333        2.250       NaN       NaN            NaN
+18:26:03 Prediction (Q-learning (corrected)): all 510 pairs MAE 0.493, Spearman 0.767; 458 tried pairs only MAE 0.352, Spearman 0.887; simulator itself on all pairs MAE 0.268, Spearman 0.922
+18:26:03 Suggestions: 9 of 108 predictions taken from another entry landing on the same recipe (own last-move entry never updated)
+18:26:03 Training time: 10.1 s for all configurations; outputs in 03_Results\qlearning

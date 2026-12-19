@@ -1,0 +1,368 @@
+{
+  "method": "VISOR (Vision-Informed Sequential Optimal Retuning)",
+  "prediction": {
+    "mae_vs_measured": 0.24263609732557992,
+    "spearman_vs_measured": 0.9318429315815888,
+    "n_pairs": 108,
+    "what": "physics-informed prior (pred_physics: monotone boosting, out of fold, trained on CNN verdicts) vs measured label of the 108 recipes",
+    "world_severity": {
+      "mae_vs_measured": 0.25070156020217504,
+      "spearman_vs_measured": 0.9135242326900784
+    }
+  },
+  "plan": {
+    "measured_final": 0.7777777777777778,
+    "success": 0.7777777777777778,
+    "path_cost": 0.9027777777777778,
+    "sensor_final": 1.216478294424824,
+    "return_gap": 0.3508321251270856,
+    "what": "open-loop 10-move DP plan on the physics prior, i.e. VISOR before it sees any print"
+  },
+  "campaign": {
+    "label": "VISOR (full)",
+    "success": 0.6481481481481481,
+    "measured_final": 1.3796296296296295,
+    "prints": 2.111111111111111,
+    "material": 0.3910974721408533,
+    "false_accept": 0.12962962962962962,
+    "campaigns": 108,
+    "accepted": 0.7685185185185185,
+    "answer_not_accepted_print": 0
+  },
+  "training": {
+    "seconds": 0.5835716724395752,
+    "episodes": 0,
+    "seeds": 1,
+    "parameters": 5,
+    "what": "no simulated episodes: VISOR plans exactly (DP) on its belief; per test fold it tunes 5 hyper-parameters by nested CV on CNN outputs only (SPRT kappa, c, pi0; GP length-scale, signal variance)"
+  },
+  "ablations": {
+    "no_abort": {
+      "label": "No early abort",
+      "success": 0.6574074074074074,
+      "measured_final": 1.3425925925925926,
+      "prints": 2.4814814814814814,
+      "material": 2.4814814814814814,
+      "false_accept": 0.12037037037037036,
+      "campaigns": 108,
+      "accepted": 0.7685185185185185,
+      "answer_not_accepted_print": 0
+    },
+    "no_update": {
+      "label": "No Bayesian update",
+      "success": 0.6574074074074074,
+      "measured_final": 1.3703703703703705,
+      "prints": 2.1203703703703702,
+      "material": 0.38966899665741894,
+      "false_accept": 0.12037037037037036,
+      "campaigns": 108,
+      "accepted": 0.7685185185185185,
+      "answer_not_accepted_print": 0
+    },
+    "no_physics_prior": {
+      "label": "No physics prior",
+      "success": 0.6574074074074074,
+      "measured_final": 1.3981481481481481,
+      "prints": 1.9722222222222223,
+      "material": 0.3824620407825875,
+      "false_accept": 0.12037037037037036,
+      "campaigns": 108,
+      "accepted": 0.7777777777777778,
+      "answer_not_accepted_print": 0
+    },
+    "sprt_greedy": {
+      "label": "SPRT + greedy one-step",
+      "success": 0.4722222222222222,
+      "measured_final": 1.8240740740740742,
+      "prints": 1.2592592592592593,
+      "material": 0.2467168312125768,
+      "false_accept": 0.06481481481481481,
+      "campaigns": 108,
+      "accepted": 0.5370370370370371,
+      "answer_not_accepted_print": 0
+    }
+  },
+  "reference": {
+    "dp_world_full_print": {
+      "label": "Exact DP on the simulator (world_severity), full prints",
+      "success": 0.6666666666666666,
+      "measured_final": 1.3333333333333333,
+      "prints": 2.25,
+      "material": 2.25,
+      "false_accept": 0.1111111111111111,
+      "campaigns": 108,
+      "accepted": 0.7592592592592593,
+      "answer_not_accepted_print": 0
+    },
+    "greedy_world_full_print": {
+      "label": "Greedy one-step on the simulator, full prints (Method 1)",
+      "success": 0.6574074074074074,
+      "measured_final": 1.3518518518518519,
+      "prints": 2.259259259259259,
+      "material": 2.259259259259259,
+      "false_accept": 0.12037037037037036,
+      "campaigns": 108,
+      "accepted": 0.7777777777777778,
+      "answer_not_accepted_print": 0
+    }
+  },
+  "sprt": {
+    "alpha": 0.05,
+    "beta": 0.05,
+    "A": 2.9444389791664403,
+    "B": -2.9444389791664403,
+    "agreement_target": 0.95,
+    "n_prints": 124,
+    "mean_fraction_printed": 0.20331714955520858,
+    "mean_fraction_by_measured_class": {
+      "low": 0.22517817346650792,
+      "medium": 0.21321205766206036,
+      "high": 0.17972145026127448
+    },
+    "prints_by_measured_class": {
+      "low": 43,
+      "medium": 29,
+      "high": 52
+    },
+    "agreement_with_full_print": 0.9435483870967742,
+    "agreement_with_full": 0.9435483870967742,
+    "early_severity": {
+      "accepted_early": {
+        "prints": 37,
+        "early_sev": 1.6327349136049791,
+        "full_print_sev": 0.690109629479269
+      },
+      "aborted": {
+        "prints": 87,
+        "early_sev": 1.9843734467694458,
+        "full_print_sev": 2.4824054257075003
+      },
+      "what": "mean verdict severity of the prints stopped early (mean probabilities of the counted layers, as the campaigns use it) vs the full-print severity of the same prints"
+    },
+    "accuracy_vs_measured": 0.9032258064516129,
+    "full_print_accuracy_vs_measured": 0.9596774193548387,
+    "false_abort_rate": 0.20930232558139536,
+    "false_reject_rate": 0.20930232558139536,
+    "full_print_false_reject_rate": 0.06976744186046512,
+    "false_accept_rate": 0.037037037037037035,
+    "full_print_false_accept_rate": 0.024691358024691357,
+    "share_aborted": 0.7016129032258065,
+    "share_accepted_early": 0.29838709677419356,
+    "share_printed_to_end": 0.0,
+    "what": "low vs not-low decisions; false abort = aborted early although measured low; false accept = decided low although measured medium or high",
+    "thresholds_by_fold": {
+      "0": {
+        "kappa": 1.0,
+        "c": 1.0,
+        "pi0": 0.1,
+        "train_fraction": 0.2329375495786433,
+        "train_agreement": 0.98989898989899,
+        "train_prints": 99,
+        "constraint_met": true
+      },
+      "1": {
+        "kappa": 1.0,
+        "c": 1.0,
+        "pi0": 0.1,
+        "train_fraction": 0.2241130794625007,
+        "train_agreement": 0.98989898989899,
+        "train_prints": 99,
+        "constraint_met": true
+      },
+      "2": {
+        "kappa": 0.7,
+        "c": 1.0,
+        "pi0": 0.0,
+        "train_fraction": 0.19468925550666377,
+        "train_agreement": 0.9595959595959596,
+        "train_prints": 99,
+        "constraint_met": true
+      },
+      "3": {
+        "kappa": 0.7,
+        "c": 1.0,
+        "pi0": 0.0,
+        "train_fraction": 0.22919951361853994,
+        "train_agreement": 0.9696969696969697,
+        "train_prints": 99,
+        "constraint_met": true
+      },
+      "4": {
+        "kappa": 1.0,
+        "c": 1.0,
+        "pi0": 0.1,
+        "train_fraction": 0.20751011298646957,
+        "train_agreement": 0.99,
+        "train_prints": 100,
+        "constraint_met": true
+      }
+    }
+  },
+  "gp": {
+    "physics_prior": {
+      "0": {
+        "ell": 3.0,
+        "rho": 1.0,
+        "tau2": 0.06458177806126328,
+        "sigma2": 0.06458177806126328,
+        "cv_mse": 0.05763308924511723,
+        "prior_mse": 0.0687615058490154
+      },
+      "1": {
+        "ell": 0.15,
+        "rho": 1.0,
+        "tau2": 0.11624436582412175,
+        "sigma2": 0.11624436582412175,
+        "cv_mse": 0.11445069049477934,
+        "prior_mse": 0.11502173665965106
+      },
+      "2": {
+        "ell": 0.15,
+        "rho": 0.1,
+        "tau2": 0.00934813481965243,
+        "sigma2": 0.0934813481965243,
+        "cv_mse": 0.09268906072556504,
+        "prior_mse": 0.09250356538285658
+      },
+      "3": {
+        "ell": 0.15,
+        "rho": 0.25,
+        "tau2": 0.02687809933655541,
+        "sigma2": 0.10751239734622164,
+        "cv_mse": 0.10624539918223183,
+        "prior_mse": 0.10637463122854408
+      },
+      "4": {
+        "ell": 0.15,
+        "rho": 0.1,
+        "tau2": 0.010915624075654664,
+        "sigma2": 0.10915624075654663,
+        "cv_mse": 0.10820333033478555,
+        "prior_mse": 0.1081489687282336
+      }
+    },
+    "world_prior": {
+      "0": {
+        "ell": 0.15,
+        "rho": 0.1,
+        "tau2": 0.005895080902232099,
+        "sigma2": 0.05895080902232099,
+        "cv_mse": 0.06132148392886237,
+        "prior_mse": 0.06128570237771246
+      },
+      "1": {
+        "ell": 0.15,
+        "rho": 0.5,
+        "tau2": 0.049370547153765675,
+        "sigma2": 0.09874109430753135,
+        "cv_mse": 0.09743540857975666,
+        "prior_mse": 0.09772853440265086
+      },
+      "2": {
+        "ell": 0.15,
+        "rho": 0.1,
+        "tau2": 0.00883011947327041,
+        "sigma2": 0.08830119473270409,
+        "cv_mse": 0.08742416657125204,
+        "prior_mse": 0.08743017149738447
+      },
+      "3": {
+        "ell": 0.15,
+        "rho": 0.1,
+        "tau2": 0.009208344440318936,
+        "sigma2": 0.09208344440318936,
+        "cv_mse": 0.09121611314947163,
+        "prior_mse": 0.09100649690856971
+      },
+      "4": {
+        "ell": 0.15,
+        "rho": 0.25,
+        "tau2": 0.01703455325080668,
+        "sigma2": 0.06813821300322671,
+        "cv_mse": 0.06769253949318882,
+        "prior_mse": 0.0676975748619567
+      }
+    },
+    "kernel": "tau^2 exp(-|z - z'|^2 / (2 l^2)), z = standardised settings",
+    "noise": "sigma^2 = variance of (cnn_verdict - prior) on the training folds"
+  },
+  "example_campaign": {
+    "start": 49,
+    "path": "49;35;21",
+    "recipe": "run_050_G1_C3",
+    "belief_shown_after_prints": 2
+  },
+  "settings": {
+    "horizon": 10,
+    "gamma": 0.9,
+    "alpha": 0.05,
+    "beta": 0.05,
+    "agreement_target": 0.95,
+    "eps": 0.001,
+    "sprt_grid": {
+      "kappa": [
+        0.02,
+        0.03,
+        0.05,
+        0.07,
+        0.1,
+        0.15,
+        0.2,
+        0.3,
+        0.5,
+        0.7,
+        1.0
+      ],
+      "c": [
+        -3.0,
+        -2.0,
+        -1.5,
+        -1.0,
+        -0.5,
+        0.0,
+        0.5,
+        1.0,
+        1.5,
+        2.0,
+        2.5,
+        3.0
+      ],
+      "pi0": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6
+      ]
+    },
+    "gp_grid": {
+      "ell": [
+        0.15,
+        0.25,
+        0.35,
+        0.5,
+        0.7,
+        1.0,
+        1.4,
+        2.0,
+        3.0
+      ],
+      "rho": [
+        0.1,
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        4.0,
+        8.0
+      ]
+    },
+    "primary_cnn": "stringnet",
+    "cnn_dir": "03_Results\\cnn",
+    "quick": false,
+    "start_recipes": 108
+  },
+  "seconds_total": 1.934770107269287
+}

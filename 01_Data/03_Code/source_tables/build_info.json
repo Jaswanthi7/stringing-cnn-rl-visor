@@ -1,0 +1,43 @@
+{
+ "built": "4 October 2026",
+ "data_root": "<folder with Master Data.xlsx>",
+ "runs": 124,
+ "boot_n": 1000,
+ "seed": 20261004,
+ "alloc": "153, 194, 234, 419",
+ "events": 24678,
+ "event_runs": 123,
+ "events_dropped": 123,
+ "no_log": "run_043_G1_C2",
+ "runs_cls": {
+  "low": 43,
+  "medium": 29,
+  "high": 52
+ },
+ "sweep": 48,
+ "n04": 76,
+ "frames": 12308,
+ "frames_cls": {
+  "low": 4521,
+  "medium": 2823,
+  "high": 4964
+ },
+ "check": {
+  "first_prints_checked": 108,
+  "sheet_rows_checked": 168,
+  "repeats_checked": 16,
+  "repeats_matched_by_name": 16
+ },
+ "bootstrap": {
+  "alloc": {
+   "0": 153,
+   "1": 194,
+   "2": 234,
+   "3": 419
+  },
+  "mult_min": 2,
+  "mult_max": 18,
+  "never_drawn": 0,
+  "path": "/sessions/rcw-01dzhcj7ieqil4wumqxqdmx6/mnt/Desktop/Stringing_Dataset/01_Excel/Bootstrap_1000.xlsx"
+ }
+}

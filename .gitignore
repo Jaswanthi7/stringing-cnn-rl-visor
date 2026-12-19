@@ -1,0 +1,44 @@
+# Allow-list: this public repository holds everything needed to reproduce the study:
+# the code, the dataset, the result files and the paper. Everything else in this folder stays on this computer.
+/*
+!/.gitignore
+!/README.md
+!/LICENSE
+!/CITATION.cff
+
+# code
+!/02_Code/
+
+# dataset (Excel tables, layer photos, the script that builds it, READ_ME)
+!/01_Data/
+
+# result files
+!/03_Results/
+
+# paper (PDF, LaTeX source, figures and the script that draws them)
+!/04_Report/
+/04_Report/*
+!/04_Report/Stringing_IEEE_Paper.pdf
+!/04_Report/figures/
+!/04_Report/latex/
+/04_Report/latex/*
+!/04_Report/latex/IEEE_Paper/
+
+
+# never publish, wherever they appear
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.aux
+*.out
+*.synctex.gz
+*.fdb_latexmk
+*.fls
+/04_Report/latex/IEEE_Paper/*.log

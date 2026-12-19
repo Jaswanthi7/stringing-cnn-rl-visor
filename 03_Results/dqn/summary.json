@@ -1,0 +1,220 @@
+{
+  "method": "Double DQN",
+  "prediction": {
+    "mae_vs_measured": 0.3274179829394116,
+    "spearman_vs_measured": 0.922265566267949,
+    "n_pairs": 510,
+    "what": "next-print stringing from Q-values with 1 move left",
+    "mae_vs_world_severity": 0.14500762175051582,
+    "spearman_vs_world_severity": 0.945627892023187,
+    "world_severity_vs_measured_mae": 0.2682021618805841,
+    "world_severity_vs_measured_spearman": 0.9224447698350021,
+    "predicted_min": 0.16844040155410767,
+    "predicted_max": 4.391756057739258,
+    "note": "pairs = every (recipe, move) whose move changes the recipe; several pairs share a next recipe"
+  },
+  "plan": {
+    "measured_final": 1.3333333333333333,
+    "success": 0.7777777777777778,
+    "path_cost": 1.3388888888888886,
+    "sensor_final": 1.003263191435799,
+    "return_gap": 0.01181927542659338
+  },
+  "campaign": {
+    "success": 0.6666666666666666,
+    "measured_final": 1.3148148148148149,
+    "prints": 2.175925925925926,
+    "material": 2.175925925925926,
+    "false_accept": 0.1111111111111111,
+    "campaigns": 108
+  },
+  "training": {
+    "seconds": 153.92583680152893,
+    "episodes": 3000,
+    "seeds": 5,
+    "parameters": 5255,
+    "seconds_per_seed": [
+      30.651362419128418,
+      30.783390760421753,
+      30.783602237701416,
+      30.996203184127808,
+      30.711278200149536
+    ],
+    "env_moves_per_seed": 30000,
+    "gradient_updates_per_seed": [
+      29501,
+      29501,
+      29501,
+      29501,
+      29501
+    ],
+    "device": "cpu",
+    "threads": 4
+  },
+  "reported_seed": 1,
+  "selection": {
+    "rule": "best mean training return (simulator reward) over the last 10 % of episodes",
+    "episodes_used": 300,
+    "last_returns": [
+      -2.7106860075501404,
+      -2.437259265580615,
+      -2.4953707412566866,
+      -2.583065835121548,
+      -2.5766534953732245
+    ]
+  },
+  "plan_all_seeds": {
+    "mean": {
+      "measured_final": 1.3333333333333333,
+      "success": 0.7777777777777778,
+      "path_cost": 1.3449999999999995,
+      "sensor_final": 1.004445842651163,
+      "return_gap": 0.008720950885370919
+    },
+    "sd": {
+      "measured_final": 0.0,
+      "success": 0.0,
+      "path_cost": 0.005804602969873134,
+      "sensor_final": 0.0016846927301910803,
+      "return_gap": 0.003260486379909358
+    },
+    "sd_ddof": 1,
+    "seeds": 5
+  },
+  "campaign_all_seeds": {
+    "mean": {
+      "success": 0.6666666666666666,
+      "measured_final": 1.3259259259259257,
+      "prints": 2.1203703703703702,
+      "material": 2.1203703703703702,
+      "false_accept": 0.11111111111111112
+    },
+    "sd": {
+      "success": 0.0,
+      "measured_final": 0.010143010324169666,
+      "prints": 0.045360921162651516,
+      "material": 0.045360921162651516,
+      "false_accept": 1.5515838457795457e-17
+    },
+    "sd_ddof": 1,
+    "seeds": 5
+  },
+  "sample_efficiency": [
+    {
+      "episodes": 100,
+      "return_gap_mean": 0.2881926484149743,
+      "measured_final_mean": 1.0611111111111111,
+      "success_mean": 0.7222222222222222,
+      "return_gap_sd": 0.03992694997513468,
+      "measured_final_sd": 0.2528642505735182,
+      "success_sd": 0.0507150516208487
+    },
+    {
+      "episodes": 250,
+      "return_gap_mean": 0.2163290561574461,
+      "measured_final_mean": 1.151851851851852,
+      "success_mean": 0.7481481481481482,
+      "return_gap_sd": 0.09267030078379801,
+      "measured_final_sd": 0.24607690033384877,
+      "success_sd": 0.04263283123415312
+    },
+    {
+      "episodes": 500,
+      "return_gap_mean": 0.11850490160803517,
+      "measured_final_mean": 1.085185185185185,
+      "success_mean": 0.7777777777777778,
+      "return_gap_sd": 0.022256637700953274,
+      "measured_final_sd": 0.27085509567520344,
+      "success_sd": 0.0
+    },
+    {
+      "episodes": 1000,
+      "return_gap_mean": 0.03665983156952489,
+      "measured_final_mean": 1.374074074074074,
+      "success_mean": 0.7759259259259259,
+      "return_gap_sd": 0.0026298183025318172,
+      "measured_final_sd": 0.05262323051252904,
+      "success_sd": 0.0041408666249996146
+    },
+    {
+      "episodes": 2000,
+      "return_gap_mean": 0.014709537222663202,
+      "measured_final_mean": 1.3333333333333333,
+      "success_mean": 0.7777777777777778,
+      "return_gap_sd": 0.00209989268448589,
+      "measured_final_sd": 0.0,
+      "success_sd": 0.0
+    },
+    {
+      "episodes": 3000,
+      "return_gap_mean": 0.008720950885370919,
+      "measured_final_mean": 1.3333333333333333,
+      "success_mean": 0.7777777777777778,
+      "return_gap_sd": 0.0032604863799093583,
+      "measured_final_sd": 0.0,
+      "success_sd": 0.0
+    }
+  ],
+  "first_move_counts": {
+    "\u2212 temperature": 33,
+    "+ distance": 28,
+    "\u2212 speed": 15,
+    "+ speed": 12,
+    "\u2212 distance": 8,
+    "stay": 8,
+    "+ temperature": 4
+  },
+  "first_move_same_next_recipe_as_optimum": 0.7870370370370371,
+  "reference": {
+    "note": "optimal = exact dynamic programming on the same simulator (a reference, not a learner)",
+    "optimal_return": -2.4714283380839848,
+    "random_return": -4.237477351245586,
+    "start_measured_mean": 1.9814814814814814,
+    "start_success": 0.32407407407407407,
+    "optimal_measured_final": 1.3333333333333333,
+    "optimal_plan": {
+      "measured_final": 1.3333333333333333,
+      "success": 0.7777777777777778,
+      "path_cost": 1.3546296296296292,
+      "sensor_final": 1.0027103299403652,
+      "return_gap": -3.39234813079909e-17
+    },
+    "optimal_campaign": {
+      "success": 0.6666666666666666,
+      "measured_final": 1.3333333333333333,
+      "prints": 2.25,
+      "material": 2.25,
+      "false_accept": 0.1111111111111111,
+      "campaigns": 108
+    }
+  },
+  "config": {
+    "episodes": 3000,
+    "seeds": 5,
+    "hidden": 64,
+    "lr": 0.001,
+    "buffer": 40000,
+    "batch": 128,
+    "warmup": 500,
+    "target_every": 250,
+    "huber_delta": 1.0,
+    "grad_clip": 10.0,
+    "gamma": 0.9,
+    "eps_start": 1.0,
+    "eps_end": 0.05,
+    "eps_fraction": 0.7,
+    "select_fraction": 0.1,
+    "smooth": 50,
+    "snapshots": [
+      100,
+      250,
+      500,
+      1000,
+      2000,
+      3000
+    ]
+  },
+  "cnn_dir": "03_Results\\cnn",
+  "quick": false,
+  "honesty": "Trained only on world_severity (settings model fitted to out-of-fold CNN verdicts); measured labels are used only to grade plans, campaigns and forecasts. Settings moved together across slicer conditions, so no move is a causal effect of a single setting."
+}

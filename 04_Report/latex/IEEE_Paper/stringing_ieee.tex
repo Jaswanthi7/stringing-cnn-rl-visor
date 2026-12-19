@@ -1,0 +1,253 @@
+\documentclass[conference,10pt]{IEEEtran}
+\IEEEoverridecommandlockouts
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{siunitx}
+\usepackage{url}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\hypersetup{pdfauthor={Jaswanthi Vijayakumar},pdftitle={Seeing and Steering Stringing}}
+\sisetup{detect-all}
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd{\abstract}{---}{:\ }{}{}\patchcmd{\abstract}{---}{:\ }{}{}\patchcmd{\abstract}{---}{:\ }{}{}
+\patchcmd{\IEEEkeywords}{---}{:\ }{}{}\patchcmd{\IEEEkeywords}{---}{:\ }{}{}\patchcmd{\IEEEkeywords}{---}{:\ }{}{}\patchcmd{\IEEEkeywords}{---}{:\ }{}{}
+\makeatother
+\newcommand{\ie}{i.e.,\ }
+\newcommand{\eg}{e.g.,\ }
+
+\begin{document}
+
+\title{Seeing and Steering Stringing: Recipe-Held-Out Deep Learning, Reinforcement Learning and Sequential Early Stopping for Retraction Tuning in Fused Filament Fabrication}
+
+\author{\IEEEauthorblockN{Jaswanthi Vijayakumar}
+\IEEEauthorblockA{School of Engineering, University of British Columbia Okanagan, Kelowna, BC, Canada\\
+Course project, ENGR\_O 501 Deep and Reinforcement Learning}}
+
+\maketitle
+
+\begin{abstract}
+Stringing, the thin strands of polymer drawn between features during non-extruding travel moves, is one of the most frequent defects of fused filament fabrication (FFF), and it is usually corrected by trial-and-error retuning of retraction speed, retraction distance and nozzle temperature. Using 124 twin-tower prints of 108 slicer recipes and 12,308 layer photographs, this work (i) trains StringNet, an ImageNet-initialised ResNet-18 with a rank-consistent ordinal head and an auxiliary string-coverage head, under recipe-held-out cross-validation; (ii) builds a simulator from its verdicts and trains a Double DQN and a tabular Q-learner to plan retuning moves; and (iii) proposes VISOR, a closed-loop tuner that couples a Wald sequential probability ratio test on the layer stream with a physics-monotone prior, a Gaussian-process update and dynamic-programming re-planning. StringNet grades 88.9\% of held-out later-half layer photographs correctly (print-level macro F1 0.859), whereas a random photograph split would report 98.8\%. In 108 offline tuning campaigns scored on measured labels, all four tuners end 64\% to 67\% of campaigns on a low-stringing recipe, against 32\% without tuning and 76\% for an oracle. VISOR reaches 65\% with 0.39 full-print equivalents of filament per campaign instead of 2.15 to 2.26, a reduction of more than 80\%, because its sequential test stops every test print after 20\% of its layers on average. The results indicate that recognition errors, rather than the choice of planner, bound tuning success.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Fused filament fabrication, stringing, ordinal regression, convolutional neural network, Double DQN, Q-learning, sequential probability ratio test, Gaussian process, data leakage.
+\end{IEEEkeywords}
+
+\section{Introduction}
+In fused filament fabrication (FFF) a heated nozzle extrudes molten thermoplastic along a toolpath. When the nozzle travels without extruding, for example between two separate features of a layer, residual melt pressure continues to push polymer out of the nozzle, and the travel move draws it into thin hairs (strings) or webs. Printers counteract this with \emph{retraction}: before each travel the extruder withdraws the filament by a retraction distance at a retraction speed, relieving the pressure in the hot end, while a lower nozzle temperature raises the melt viscosity and reduces oozing. Too little retraction produces stringing, and too much can cause under-extrusion or clogging. In practice, operators tune these three settings by repeated test prints, each of which consumes filament and machine time.
+
+Krishnamurthy \emph{et al.} detected stringing in layer photographs with a convolutional neural network (CNN) trained on limited data \cite{krishnamurthy2026}. Two questions remained open. First, whether a CNN generalises to slicer recipes that it has never seen: neighbouring layers of a print are near-duplicates, so a random split of photographs places near-copies of test images in the training set \cite{kapoor2023}. Second, how to move from detection to correction, given that every reward on a real printer is a physical print, so that sample efficiency and material cost dominate.
+
+This paper addresses both questions on one dataset and one evaluation protocol. Its contributions are:
+\begin{enumerate}
+\item A recipe-held-out benchmark that quantifies the inflation caused by random photograph splits (8.3 to 14.1 percentage points) and an ordinal CNN, StringNet, that reaches 88.9\% frame accuracy on unseen recipes and calls the final severity of 81\% of prints correctly by the half-way layer.
+\item A common offline campaign protocol that compares a CNN-driven one-step tuner, a Double DQN and tabular Q-learning from identical start recipes, scored on measured labels that no method sees, together with an exact dynamic-programming optimum and an oracle as references.
+\item VISOR (Vision-Informed Sequential Optimal Retuning), a closed-loop tuner that stops each test print as soon as the camera evidence is decisive and re-plans after every print. It matches the success of the other tuners with less than one fifth of their filament.
+\end{enumerate}
+The code, the dataset and the result files are released in the public GitHub repository \url{https://github.com/Jaswanthi7/stringing-cnn-rl-visor}.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_framework.png}
+\caption{\textbf{a}, Layer photographs (layer 97 of 107) of prints measured low, medium and high. \textbf{b}, Framework. A camera grades every layer with StringNet. Method 1 suggests settings with a model trained on the CNN verdicts; Methods 2 and 3 learn retuning plans in a simulator built from those verdicts; VISOR (proposed) stops each test print early with a sequential test, updates a physics-informed belief and re-plans after every print.}
+\label{fig:framework}
+\end{figure*}
+
+\section{Related Work}
+\textbf{Vision-based monitoring of extrusion printing.} Delli and Chang classified images of partially printed parts with a support vector machine to detect process failures at checkpoints \cite{delli2018}. Jin \emph{et al.} trained a CNN on images of the extrusion region to recognise over- and under-extrusion and adjusted the printing parameters in situ \cite{jin2019}. Brion and Pattinson trained multi-head networks on a large image set collected across many printers and parts and corrected flow rate, lateral speed, $Z$ offset and hot-end temperature in closed loop \cite{brion2022}. Krishnamurthy \emph{et al.} detected stringing specifically, layer by layer, with limited data \cite{krishnamurthy2026}. None of these studies tunes retraction to remove stringing, and none accounts for the material consumed by test prints during tuning.
+
+\textbf{Learning-based parameter tuning.} Chung \emph{et al.} formulated defect mitigation in additive manufacturing as a reinforcement-learning problem \cite{chung2022}. Value-based reinforcement learning ranges from tabular Q-learning \cite{watkins1992} to deep Q-networks \cite{mnih2015}, whose maximisation bias is reduced by double estimators \cite{vanhasselt2010,vanhasselt2016}. When experiments are expensive, Bayesian optimisation with Gaussian-process surrogates is the usual alternative \cite{shahriari2016,rasmussen2006}. VISOR differs from both in that it also decides \emph{when to stop each experiment}, using Wald's sequential probability ratio test (SPRT) \cite{wald1945}. The SPRT has been applied to online fault detection in metal additive manufacturing with time-series models \cite{chen2025}, but there it flags faults rather than shortening the test prints of a tuning campaign.
+
+\textbf{Evaluation and modelling choices.} Leakage between training and test data is a documented cause of over-optimistic results in machine-learning-based science \cite{kapoor2023}; we therefore hold out whole recipes. Stringing severity is ordinal, so StringNet uses rank-consistent ordinal regression (CORAL) \cite{cao2020} on a residual network backbone \cite{he2016}, and Grad-CAM \cite{selvaraju2017} is used to check that the network attends to the strings.
+
+\section{Methods}
+\subsection{Dataset and evaluation protocol}
+The dataset contains 124 prints of 108 slicer recipes of a twin-tower specimen in PLA on one printer, with five nozzle diameters (0.3 to 1.0 mm), four slicer conditions per nozzle, and eight recipes printed three times. A camera recorded one photograph per layer, giving 12,308 grayscale crops of the gap between the towers ($250\times200$ px). Each print was scored on a four-level rubric (0 none; 1 light, at most three strings shorter than 5 mm; 2 moderate; 3 severe or webbing) and assigned to the classes low (0 or 1, 43 prints), medium (2, 29 prints) or high (3, 52 prints). Each recipe fixes the three settings; across slicer conditions the settings changed together, so their separate causal effects cannot be identified.
+
+\emph{Recognition} is evaluated by 5-fold cross-validation in which all prints of a recipe fall in the same fold (stratified by class), repeated with two shuffles (10 test folds), on 32 evenly spaced later-half layers per print (3,968 photographs). \emph{Tuning} is evaluated by campaigns: from each of the 108 start recipes, a method proposes the next recipe; that recipe's real print is shown to the CNN layer by layer; a low verdict ends the campaign, and at most ten prints are allowed. The campaign's answer (the printed recipe with the best CNN verdict) is scored on its measured rubric label, which no method sees. A campaign succeeds when that label is 0 or 1. Filament is counted in full-print equivalents (layers printed divided by the layers of a full print). Moves stay within a nozzle diameter, and no recipe of the 0.6 and 1.0 mm nozzles was measured low, so at most 78\% of campaigns can succeed.
+
+\subsection{StringNet}
+StringNet pools the last ResNet-18 feature map \cite{he2016} by global average and global maximum (strings are thin and sparse, so the maximum preserves them) and feeds a 128-unit layer with two heads. The ordinal head outputs one severity score $g(\mathbf{x})$ and two ordered thresholds \cite{cao2020}:
+\begin{equation}
+P(y>k\mid\mathbf{x})=\sigma\!\left(g(\mathbf{x})+b_k\right),\quad b_2=b_1-\operatorname{softplus}(\delta),
+\end{equation}
+so that $p_{\text{low}}=1-\sigma_1$, $p_{\text{med}}=\sigma_1-\sigma_2$ and $p_{\text{high}}=\sigma_2$ are always non-negative. The coverage head regresses the camera's automated estimate $c$ of the share of the gap occupied by strings, used only as an auxiliary target:
+\begin{equation}
+\mathcal{L}=\sum_{k=1}^{2} w_y\,\mathrm{BCE}\!\left(\sigma_k,\mathbb{1}[y>k]\right)+\lambda\,\mathrm{BCE}\!\left(\hat c(\mathbf{x}),c\right),\quad \lambda=0.5 .
+\end{equation}
+Training uses AdamW with a one-cycle schedule, data augmentation and early stopping on validation macro F1. A print's verdict is its expected rubric label $v=0.5\,p_{\text{low}}+2\,p_{\text{med}}+3\,p_{\text{high}}$, averaged over its later-half frames. Baselines are logistic regression on $16\times12$ pixel thumbnails, the TinyCNN of an earlier version of this project, a plain ImageNet ResNet-18 with a softmax head, a compact StringNet trained from scratch (0.95 M parameters) and an ensemble of both StringNets.
+
+\subsection{Method 1: settings model and one-step tuner}
+Settings models learn $v=f(s,d,T,\text{nozzle})$, with $s$ the retraction speed, $d$ the retraction distance and $T$ the nozzle temperature, from the out-of-fold CNN verdicts, without any human label. Candidates are ridge regression, $k$-nearest neighbours, a Gaussian process (GP), a random forest, gradient boosting and a \emph{physics-monotone} boosting model constrained so that $\partial f/\partial s\le0$, $\partial f/\partial d\le0$ and $\partial f/\partial T\ge0$. The model with the lowest error against the CNN verdicts is selected (the GP) and defines the \emph{CNN-built world} in which Methods 2 and 3 learn. Method 1 moves to the neighbouring recipe with the lowest predicted stringing whenever it promises a better print than the verdict just observed.
+
+\subsection{Methods 2 and 3: retuning as a Markov decision process}
+The state is $(\text{recipe},h)$ with $h\le10$ prints left. The seven actions are \emph{stay} or raise or lower one of $s$, $d$, $T$; a move goes to the nearest printed recipe of the same nozzle whose chosen setting changes by at least 0.5 standard deviations. The reward is $r=-v(s')/3$, the stringing that the CNN-built world predicts for the next recipe, and $\gamma=0.9$. Because the problem is small, the optimal values
+\begin{equation}
+V_h(s)=\max_a\left[r(s,a)+\gamma V_{h-1}(s')\right]
+\end{equation}
+are obtained exactly by dynamic programming (DP) and serve as the reference \cite{sutton2018}.
+
+\emph{Double DQN} \cite{mnih2015,vanhasselt2016} learns $Q(s,a)$ with a 64-64 multilayer perceptron (5,255 parameters; inputs: standardised settings, nozzle one-hot, moves left), a replay buffer of 40,000 transitions, a target network $Q^-$ copied every 250 updates and the Huber loss on the target
+\begin{equation}
+y=r+\gamma(1-\text{done})\,Q^-\!\big(s',\arg\max_{a'}Q(s',a')\big).
+\end{equation}
+It is trained for 3,000 episodes with five seeds. \emph{Tabular Q-learning} \cite{watkins1992} keeps $10\times108\times7=7{,}560$ entries updated by $Q\leftarrow Q+\alpha\,[r+\gamma\max_{a'}Q(s',a')-Q]$ with $\epsilon$-greedy exploration. The schedule of an earlier version of this project (1,500 episodes, $\alpha=0.15$) is re-run on this task and compared with a corrected schedule (20,000 episodes, $\alpha=0.5$, ten seeds) and with Double Q-learning \cite{vanhasselt2010}. Both learners also predict stringing: with one move left, $-3\,Q(s,a)$ is the predicted label of the next print.
+
+\subsection{VISOR: Vision-Informed Sequential Optimal Retuning}
+VISOR runs no simulated episodes and has four parts.
+
+\emph{(1) Sequential early stopping.} While a test print grows, each layer's CNN probabilities add evidence to an SPRT \cite{wald1945}:
+\begin{equation}
+\Lambda_t=\sum_{\text{layers}\ge\pi_0}^{t}\kappa\left[\log\frac{p_{\text{med}}+p_{\text{high}}+\varepsilon}{p_{\text{low}}+\varepsilon}-c\right],
+\end{equation}
+with $\varepsilon=10^{-3}$. The print is aborted as not low when $\Lambda_t\ge A=\log\frac{1-\beta}{\alpha}$ and accepted as low when $\Lambda_t\le B=\log\frac{\beta}{1-\alpha}$, with $\alpha=\beta=0.05$ ($A=-B=2.94$). Per test fold, $(\kappa,c,\pi_0)$ are chosen on the other folds as the fewest printed layers whose decision agrees with the full-print verdict on at least 95\% of the training prints.
+
+\emph{(2) Physics-informed prior.} The prior mean $m(\mathbf{z})$ over standardised settings $\mathbf{z}$ is the physics-monotone model of Method 1, trained on the CNN verdicts of the other folds.
+
+\emph{(3) Bayesian update.} After each print the residual between the observed verdicts and the prior is propagated to similar recipes by a GP \cite{rasmussen2006}:
+\begin{equation}
+\boldsymbol{\mu}=\mathbf{m}+k(\mathbf{Z},\mathbf{Z}_o)\left[K_o+\sigma^2I\right]^{-1}(\mathbf{y}_o-\mathbf{m}_o),
+\end{equation}
+with $k(\mathbf{z},\mathbf{z}')=\tau^2\exp(-\lVert\mathbf{z}-\mathbf{z}'\rVert^2/2\ell^2)$ and $\tau^2=\rho\sigma^2$, where $\sigma^2$ is the variance of the residuals and $(\ell,\rho)$ are chosen by inner cross-validation on CNN outputs only.
+
+\emph{(4) Re-planning.} DP on $\boldsymbol{\mu}$ selects the next recipe for the prints left, in the manner of model-predictive control; no recipe is printed twice.
+
+\section{Results}
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig2_recognition_sprt.png}
+\caption{Recognition and early stopping. \textbf{a}, Frame accuracy of each test fold with a random photograph split (open, 5 folds; protocol of \cite{krishnamurthy2026}) and with recipes held out (filled, 2 repeats of 5 folds); bars mark medians. \textbf{b}, Share of the 124 prints whose final severity is called correctly from the layers printed so far (out-of-fold CNN outputs). \textbf{c}, Share of layers printed when VISOR's SPRT stopped each of the 124 prints, by measured class; circles were accepted as low, triangles aborted; bars mark medians.}
+\label{fig:main}
+\end{figure*}
+
+\subsection{Recognising stringing on unseen recipes}
+Table~\ref{tab:cnn} reports recognition on held-out recipes. StringNet labels 88.9\% of the later-half photographs correctly, against 85.8\% for the earlier TinyCNN and 86.0\% for a plain ResNet-18. The compact variant and the ensemble score higher (90.2\% and 90.7\%), but every paired difference between StringNet and the other CNNs over the 10 test folds is smaller than its standard deviation, so the ranking among the CNNs is not firm. Medium is the hardest class for every model (frame recall 0.65 to 0.78): it lies between the other two and has the fewest prints. The coverage head tracks the camera estimate with $r=0.95$.
+
+\begin{table}[t]
+\centering
+\caption{Recognition on recipes never seen in training (10 recipe-held-out test folds). Frame accuracy: mean $\pm$ SD over folds; F1 and QWK: print level; Rec.: medium recall at frame level.}
+\label{tab:cnn}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{lrcccc}
+\toprule
+Model & Params & Frame acc. & F1 & QWK & Rec.\\
+\midrule
+Logistic regression & 579 & $0.854\pm0.054$ & 0.834 & 0.908 & 0.65\\
+TinyCNN (earlier) & 38.9 k & $0.858\pm0.037$ & 0.851 & 0.908 & 0.70\\
+ResNet-18, softmax & 11.2 M & $0.860\pm0.059$ & 0.851 & 0.908 & 0.78\\
+StringNet-Compact & 0.95 M & $0.902\pm0.050$ & 0.886 & 0.944 & 0.70\\
+\textbf{StringNet} & 11.3 M & $0.889\pm0.029$ & 0.859 & 0.924 & 0.76\\
+Ensemble (both) & 12.3 M & $0.907\pm0.042$ & 0.885 & 0.944 & 0.71\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+Fig.~\ref{fig:main}a shows why the protocol matters. With a random photograph split the same models reach 94.1\% to 99.5\%, which reproduces the near-perfect scores of \cite{krishnamurthy2026}; holding out recipes lowers frame accuracy by 8.3 to 14.1 points. Even logistic regression on thumbnails reaches 99.5\% under the random split, which shows that the inflated figure measures memorisation of near-duplicate layers rather than recognition. Using only the layers printed so far, StringNet calls the final severity of 81\% of prints correctly at the half-way layer, against 36\% for the TinyCNN (Fig.~\ref{fig:main}b).
+
+The GP settings model, selected without labels, predicts the measured label of unseen recipes with a mean absolute error (MAE) of 0.251 on the 0 to 3 scale, slightly better than the CNN verdict itself (0.277), because it pools neighbouring recipes. The physics-monotone model generalises best to held-out slicer conditions (MAE 0.469 against 0.620 for the GP). For the 0.4 mm nozzle the CNN verdict falls with retraction speed ($\rho_S=-0.77$) and distance ($-0.80$) and rises with temperature ($+0.80$). The recipes graded low span 31 to 50 mm/s, 3.5 to 6.8 mm and 201 to 218\,\si{\celsius}; all 30 of them were measured low. Because the three settings moved together, this window is a direction to move in, not three independent effects.
+
+\subsection{Reinforcement learning in the CNN-built world}
+The Double DQN converges close to the DP optimum: its return gap is 0.012 for the reported seed ($0.009\pm0.003$ over five seeds), its ten-move plans end on recipes with the same mean measured label as the optimal plan (1.33), and its next-print forecast has an MAE of 0.327 against the measured labels (Spearman 0.92). Training takes about 31 s per seed on a CPU.
+
+The earlier Q-learning schedule fails through under-training rather than through the algorithm. After 1,500 episodes 16.0\% of the Q-table entries have never been updated; because all rewards are negative, an untried entry (still zero) looks best. The corrected schedule leaves 3.0\% untouched, closes the return gap from 1.022 to 0.008, lowers the next-print MAE from 1.550 to 0.493 and raises campaign success from 50\% to 64\%. Double Q-learning learns more slowly here (return gap 0.119 after the same 20,000 episodes).
+
+\subsection{VISOR}
+The SPRT alone stops each print after 20\% of its layers on average (Fig.~\ref{fig:main}c). Its decision agrees with the full-print verdict on 94\% of the 124 prints, and its low or not-low accuracy against the measured labels is 90\% (96\% for the full-print verdict). The price of stopping early is that 21\% of measured-low prints are aborted, against 7\% rejected by the full-print verdict. No print runs to completion: 70\% are aborted and 30\% are accepted early.
+
+
+\begin{table}[t]
+\centering
+\caption{VISOR and its ablations over 108 campaigns. Filament in full-print equivalents; FA: false accepts (graded low, measured medium or high).}
+\label{tab:abl}
+\setlength{\tabcolsep}{4pt}
+\footnotesize
+\begin{tabular}{lccccc}
+\toprule
+Variant & Success & Label & Prints & Filament & FA\\
+\midrule
+\textbf{VISOR (full)} & 65\% & 1.38 & 2.11 & \textbf{0.39} & 13\%\\
+No early stopping & 66\% & 1.34 & 2.48 & 2.48 & 12\%\\
+No Bayesian update & 66\% & 1.37 & 2.12 & 0.39 & 12\%\\
+No physics prior & 66\% & 1.40 & 1.97 & 0.38 & 12\%\\
+SPRT + greedy one-step & 47\% & 1.82 & 1.26 & 0.25 & 6\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:abl} attributes the saving. Run to completion, VISOR uses 6.3 times more filament (2.48 against 0.39 full-print equivalents per campaign) for a success that differs by one campaign. Removing the physics prior or the Bayesian update does not lower campaign success, whereas dropping the prior, the update and re-planning together (``SPRT + greedy one-step'') lowers it to 47\%. The prior's advantage appears in open-loop planning instead: a ten-move plan on the prior ends on recipes with a mean measured label of 0.78, against 1.33 for the optimal plan on the GP world. The inner cross-validation selected the shortest GP length-scale of the grid ($\ell=0.15$) in four of five folds, so the GP update changes few decisions; this is reported as a limitation rather than a contribution.
+
+\subsection{Step-by-step comparison}
+\begin{table}[t]
+\centering
+\caption{All methods over the same 108 campaigns, scored on measured labels. MAE: prediction error against the measured label (0 to 3), on 108 recipes for Method 1 and VISOR and on 510 recipe-move pairs for the RL methods, so not comparable across the two groups.}
+\label{tab:cmp}
+\setlength{\tabcolsep}{2.6pt}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+Method & MAE & Success & Label & Prints & Filament & FA\\
+\midrule
+1 CNN + settings & 0.251 & 66\% & 1.35 & 2.26 & 2.26 & 12\%\\
+2 Double DQN & 0.327 & 67\% & 1.31 & 2.18 & 2.18 & 11\%\\
+3 Q-learning & 0.493 & 64\% & 1.40 & 2.15 & 2.15 & 10\%\\
+3a Q-learning, earlier & 1.550 & 50\% & 1.65 & 2.29 & 2.29 & 6\%\\
+\textbf{N VISOR (proposed)} & 0.243 & 65\% & 1.38 & 2.11 & \textbf{0.39} & 13\%\\
+\midrule
+No tuning & n/a & 32\% & 1.98 & 1.00 & 1.00 & n/a\\
+Random moves & n/a & 57\% & 1.47 & 4.07 & 4.07 & 12\%\\
+DP optimum (CNN world) & n/a & 67\% & 1.33 & 2.25 & 2.25 & 11\%\\
+Oracle (measured labels) & n/a & 76\% & 1.28 & 1.91 & 1.91 & 2\%\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig3_tradeoff.png}
+\caption{Campaign success against filament per campaign over the same 108 start recipes. Filled circles: tuners; open squares: references; the arrow joins VISOR without early stopping (ablation) to full VISOR.}
+\label{fig:trade}
+\end{figure}
+
+Table~\ref{tab:cmp} and Fig.~\ref{fig:trade} compare all methods. The four tuners end 64\% to 67\% of campaigns on a measured-low recipe, a spread of three campaigns, against 32\% without tuning, 57\% for random moves and 76\% for an oracle that plans on the measured labels. Every failed campaign of Method 1, the Double DQN and VISOR either started on a 0.6 or 1.0 mm nozzle (24 campaigns, with no low recipe to find) or ended on a false accept (12 to 14 campaigns), \ie a print graded low by the CNN but measured medium. Q-learning additionally ends 3.9 campaigns per seed without reaching a print graded low. Success is therefore bounded by recognition, not by the planner: fewer low and medium confusions would raise the success of every method. The methods differ markedly in cost, however, and VISOR uses 0.39 full-print equivalents of filament per campaign against 2.15 to 2.26 for the other tuners.
+
+\section{Discussion}
+\textbf{Novelty.} Sequential testing has been used to detect faults in additive manufacturing \cite{chen2025}, but we are not aware of prior work that uses it to decide when to stop each test print during process-parameter tuning. Prior closed-loop systems correct parameters continuously during a print \cite{jin2019,brion2022}; VISOR instead treats each test print as an experiment whose length is itself a decision variable, which is where the filament is spent. The recipe-held-out benchmark and the comparison of three tuners against an exact DP optimum and an oracle on measured labels are, we believe, also new for stringing.
+
+\textbf{Limitations.} The tuning results are offline: outcomes are the measured labels of recipes that were actually printed, and no new prints were made. With 108 recipes, the decision problem is small enough for DP to solve exactly, so the reinforcement-learning agents serve as benchmarks; they need thousands of simulated episodes, which would be infeasible on a printer, whereas VISOR runs none. The data cover one material, one printer and one geometry, and the three settings were varied together, so a factorial design is required to separate their effects. Finally, in 10\% to 13\% of campaigns the CNN accepts a print that was not low.
+
+\textbf{Improvements.} Three steps would strengthen the work toward a journal publication: (i) a live closed-loop trial of VISOR on the printer with prospective prints; (ii) a full-factorial or space-filling design of experiments across materials and geometries; and (iii) a recogniser that separates light from moderate stringing more reliably, for example with higher-resolution crops or temporal models of the layer stream, since this is what bounds success for every tuner.
+
+\section{Conclusion}
+A CNN with an ordinal head grades stringing on unseen recipes with 88.9\% frame accuracy and print-level macro F1 of 0.859, and a random photograph split would overstate this accuracy by about ten points. A settings model trained only on the CNN's verdicts predicts the measured stringing of unseen recipes with an MAE of 0.25 on the 0 to 3 scale. Properly trained, both a Double DQN and tabular Q-learning come within 0.6\% of the optimal return in the CNN-built world, whereas the earlier, under-trained schedule does not. In offline campaigns on real measured prints, all four tuners reach a similar success rate of 64\% to 67\%, limited by recipes that never printed low and by false accepts. The proposed VISOR reaches this success with less than one fifth of the filament, because its sequential test stops every test print after about 20\% of its layers. The next steps are a live trial of VISOR on the printer, a factorial experiment, and a recogniser that better separates light from moderate stringing.
+
+\section*{Acknowledgment}
+The author thanks R. J. Krishnamurthy for providing the twin-tower stringing dataset.
+
+\begin{thebibliography}{99}
+\footnotesize
+\bibitem{krishnamurthy2026} R. J. Krishnamurthy, B. Crawford, and A. S. Milani, ``A preliminary step towards intelligent, layer-by-layer self-correction of stringing defect in fused filament fabrication using limited data,'' \emph{Int. J. Precis. Eng. Manuf.}, vol. 27, pp. 47-62, 2026, doi: 10.1007/s12541-025-01339-x.
+\bibitem{kapoor2023} S. Kapoor and A. Narayanan, ``Leakage and the reproducibility crisis in machine-learning-based science,'' \emph{Patterns}, vol. 4, no. 9, Art. no. 100804, 2023, doi: 10.1016/j.patter.2023.100804.
+\bibitem{delli2018} U. Delli and S. Chang, ``Automated process monitoring in 3D printing using supervised machine learning,'' \emph{Procedia Manuf.}, vol. 26, pp. 865-870, 2018, doi: 10.1016/j.promfg.2018.07.111.
+\bibitem{jin2019} Z. Jin, Z. Zhang, and G. X. Gu, ``Autonomous in-situ correction of fused deposition modeling printers using computer vision and deep learning,'' \emph{Manuf. Lett.}, vol. 22, pp. 11-15, 2019, doi: 10.1016/j.mfglet.2019.09.005.
+\bibitem{brion2022} D. A. J. Brion and S. W. Pattinson, ``Generalisable 3D printing error detection and correction via multi-head neural networks,'' \emph{Nat. Commun.}, vol. 13, Art. no. 4654, 2022, doi: 10.1038/s41467-022-31985-y.
+\bibitem{chung2022} J. Chung, B. Shen, A. C. C. Law, and Z. J. Kong, ``Reinforcement learning-based defect mitigation for quality assurance of additive manufacturing,'' \emph{J. Manuf. Syst.}, vol. 65, pp. 822-835, 2022, doi: 10.1016/j.jmsy.2022.11.008.
+\bibitem{watkins1992} C. J. C. H. Watkins and P. Dayan, ``Q-learning,'' \emph{Mach. Learn.}, vol. 8, pp. 279-292, 1992, doi: 10.1007/BF00992698.
+\bibitem{mnih2015} V. Mnih \emph{et al.}, ``Human-level control through deep reinforcement learning,'' \emph{Nature}, vol. 518, pp. 529-533, 2015, doi: 10.1038/nature14236.
+\bibitem{vanhasselt2010} H. van Hasselt, ``Double Q-learning,'' in \emph{Adv. Neural Inf. Process. Syst.}, vol. 23, 2010, pp. 2613-2621.
+\bibitem{vanhasselt2016} H. van Hasselt, A. Guez, and D. Silver, ``Deep reinforcement learning with double Q-learning,'' in \emph{Proc. AAAI Conf. Artif. Intell.}, vol. 30, no. 1, 2016, doi: 10.1609/aaai.v30i1.10295.
+\bibitem{shahriari2016} B. Shahriari, K. Swersky, Z. Wang, R. P. Adams, and N. de Freitas, ``Taking the human out of the loop: A review of Bayesian optimization,'' \emph{Proc. IEEE}, vol. 104, no. 1, pp. 148-175, 2016, doi: 10.1109/JPROC.2015.2494218.
+\bibitem{rasmussen2006} C. E. Rasmussen and C. K. I. Williams, \emph{Gaussian Processes for Machine Learning}. Cambridge, MA, USA: MIT Press, 2006, doi: 10.7551/mitpress/3206.001.0001.
+\bibitem{wald1945} A. Wald, ``Sequential tests of statistical hypotheses,'' \emph{Ann. Math. Statist.}, vol. 16, no. 2, pp. 117-186, 1945, doi: 10.1214/aoms/1177731118.
+\bibitem{chen2025} A. Chen, F. Kopsaftopoulos, and S. Mishra, ``Online fault detection for metal additive manufacturing with data-driven time series models,'' in \emph{Dynamic Data Driven Applications Systems (DDDAS 2024)}, ser. Lecture Notes in Computer Science. Cham, Switzerland: Springer, 2025, pp. 23-30, doi: 10.1007/978-3-031-94895-4\_2.
+\bibitem{cao2020} W. Cao, V. Mirjalili, and S. Raschka, ``Rank consistent ordinal regression for neural networks with application to age estimation,'' \emph{Pattern Recognit. Lett.}, vol. 140, pp. 325-331, 2020, doi: 10.1016/j.patrec.2020.11.008.
+\bibitem{he2016} K. He, X. Zhang, S. Ren, and J. Sun, ``Deep residual learning for image recognition,'' in \emph{Proc. IEEE Conf. Comput. Vis. Pattern Recognit. (CVPR)}, 2016, pp. 770-778, doi: 10.1109/CVPR.2016.90.
+\bibitem{selvaraju2017} R. R. Selvaraju, M. Cogswell, A. Das, R. Vedantam, D. Parikh, and D. Batra, ``Grad-CAM: Visual explanations from deep networks via gradient-based localization,'' in \emph{Proc. IEEE Int. Conf. Comput. Vis. (ICCV)}, 2017, pp. 618-626, doi: 10.1109/ICCV.2017.74.
+\bibitem{sutton2018} R. S. Sutton and A. G. Barto, \emph{Reinforcement Learning: An Introduction}, 2nd ed. Cambridge, MA, USA: MIT Press, 2018.
+\end{thebibliography}
+
+\end{document}
